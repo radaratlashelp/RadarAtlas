@@ -1,0 +1,21 @@
+.banner-adv {
+  display: none !important;
+}
+
+/* While the sidebar is open, the site shrinks to make room for it.
+   #root is the new ADSBx app; #layout_container is tar1090. Don't use a
+   transform here: it would misplace the site's tooltips and menus, which are
+   positioned against the window. */
+@media (min-width: 800px) {
+  html.radaratlas-open body > :is(#root, #layout_container) {
+    position: relative !important;
+    width: calc(100vw - 340px) !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+  }
+}
+
+/* We briefly open the new ADSBx app's filter panel to fill it in. */
+html.radaratlas-filtering [data-menu="filters"] {
+  opacity: 0 !important;
+}

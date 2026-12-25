@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "0 RadarAtlas",
+  "version": "1.4.1",
+  "description": "Aircraft ownership details and curated map filters for ADS-B tracking sites.",
+  "minimum_chrome_version": "117",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Show/hide RadarAtlas"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://globe.adsbexchange.com/*",
+        "https://adsb.lol/*",
+        "https://globe.theairtraffic.com/*",
+        "https://globe.airplanes.live/*",
+        "https://globe.adsb.fi/*",
+        "http://localhost/*",
+        "https://tbgmap.airframes.io/*"
+      ],
+      "js": [
+        "src/keys.js"
+      ],
+      "css": [
+        "src/page.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://globe.adsbexchange.com/*",
+        "https://adsb.lol/*",
+        "https://globe.theairtraffic.com/*",
+        "https://globe.airplanes.live/*",
+        "https://globe.adsb.fi/*",
+        "http://localhost/*",
+        "https://tbgmap.airframes.io/*"
+      ],
+      "js": [
+        "src/in-page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://globe.adsbexchange.com/*",
+        "https://adsb.lol/*",
+        "https://globe.theairtraffic.com/*",
+        "https://globe.airplanes.live/*",
+        "https://globe.adsb.fi/*",
+        "http://localhost/*",
+        "https://tbgmap.airframes.io/*"
+      ],
+      "js": [
+        "src/styles.js",
+        "src/content.js"
+      ]
+    }
+  ]
+}

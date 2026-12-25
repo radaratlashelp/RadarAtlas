@@ -1,0 +1,36 @@
+[
+  {
+    "label": "US registrations (N-number callsigns)",
+    "query": { "filterCallSign": "^N" }
+  },
+  {
+    "label": "Bizjets + CRJ/737/A320/757 (jets only)",
+    "query": {
+      "filterType": "^(CRJ[2789]|B73[789]|A31[89]|A320|B752)$|^(?!.*(CRJ|BCS)).*(LJ|PRM|[FCGH]|E5([05]P|45|50)|BE40|EA50)",
+      "filterDescription": "J"
+    }
+  },
+  {
+    "label": "Bizjets + CRJ/737/A320/757 (LADD only)",
+    "query": {
+      "filterType": "^(CRJ[2789]|B73[789]|A31[89]|A320|B752)$|^(?!.*(CRJ|BCS)).*(LJ|PRM|[FCGH]|E5([05]P|45|50)|BE40|EA50)",
+      "filterDbFlag": "ladd"
+    }
+  },
+  {
+    "label": "CRJ/737/A320/757 only",
+    "query": { "filterType": "^(CRJ[2789]|B73[789]|A31[89]|A320|B752)$" }
+  },
+  {
+    "label": "Bizjets, no CRJ/BCS",
+    "query": { "filterType": "^(?=.*(LJ|PRM|F|C|G|H|E50P|E55P|E545|E550|BE40|EA50))(?!.*(CRJ|BCS)).*$" }
+  },
+  {
+    "label": "Bizjets, no CRJ/ERJ/BCS",
+    "query": { "filterType": "^(?=.*(GL|GA|CL|LJ|FA|F|C|G|H|PRM))(?!.*(CRJ|ERJ|BCS)).*$" }
+  },
+  {
+    "label": "Not registered in the US",
+    "query": { "filterCountry": "^(?!.*United States).*" }
+  }
+]
